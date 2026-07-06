@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Haseeb Malik | Elementor Website Developer</title>
+<style>
+  :root{
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --ink:#0f172a;
+    --ink-soft:#475569;
+    --line:#e6e9f0;
+    --bg-soft:#f6f8fc;
+    --white:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px -12px rgba(15,23,42,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{font-family:'Sora','Inter',sans-serif;margin:0;letter-spacing:-0.02em;color:var(--ink);}
+  p{margin:0;color:var(--ink-soft);}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid transparent;transition:all .2s ease;cursor:pointer;}
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px);}
+  .btn-outline{background:#fff;color:var(--ink);border-color:var(--line);}
+  .btn-outline:hover{border-color:var(--blue);color:var(--blue);}
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1180px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;}
+  .logo-badge{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--blue),#60a5fa);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;}
+  nav ul{list-style:none;display:flex;gap:30px;margin:0;padding:0;}
+  nav a{font-size:14.5px;font-weight:500;color:var(--ink-soft);transition:color .2s;}
+  nav a:hover, nav a.active{color:var(--blue);}
+  .nav-cta{display:flex;align-items:center;gap:16px;}
+  .menu-toggle{display:none;background:none;border:none;flex-direction:column;gap:5px;padding:6px;}
+  .menu-toggle span{width:22px;height:2px;background:var(--ink);border-radius:2px;}
+
+  /* PAGE HERO */
+  .page-hero{padding:64px 0 40px;text-align:center;background:var(--bg-soft);}
+  .page-hero h1{font-size:38px;font-weight:700;margin-top:10px;}
+  .page-hero p{max-width:600px;margin:16px auto 0;font-size:16px;}
+  .stat-strip{display:flex;justify-content:center;gap:44px;margin-top:36px;flex-wrap:wrap;}
+  .stat-strip div{text-align:center;}
+  .stat-strip .n{font-size:26px;font-weight:800;color:var(--blue);}
+  .stat-strip .l{font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
+
+  /* FILTERS */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:32px 24px 0;max-width:1180px;margin:0 auto;}
+  .filter-btn{
+    padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;font-size:13.5px;font-weight:600;color:var(--ink-soft);
+    transition:all .2s ease;
+  }
+  .filter-btn:hover{border-color:var(--blue);color:var(--blue);}
+  .filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+  /* GRID */
+  .section{padding:50px 0 100px;}
+  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .proj-card{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:all .2s;}
+  .proj-card:hover{box-shadow:var(--shadow);transform:translateY(-4px);}
+  .proj-thumb{height:170px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .proj-thumb span.mono{font-size:12px;color:rgba(255,255,255,0.55);font-family:monospace;letter-spacing:0.05em;}
+  .proj-body{padding:20px;}
+  .proj-tag{font-size:11.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--blue);}
+  .proj-body h4{margin-top:8px;font-size:16.5px;font-weight:700;}
+  .proj-body p{margin-top:6px;font-size:13px;}
+  .proj-link{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--blue);}
+
+  .load-more-wrap{text-align:center;margin-top:48px;}
+  .counter-text{text-align:center;color:var(--ink-soft);font-size:13.5px;margin-top:10px;}
+
+  .empty-state{text-align:center;padding:60px 20px;color:var(--ink-soft);display:none;}
+
+  /* CTA */
+  .cta-banner{background:linear-gradient(135deg,#1d4ed8,#2563eb 55%,#3b82f6);border-radius:24px;padding:60px 40px;text-align:center;color:#fff;max-width:1180px;margin:0 auto;}
+  .cta-banner h2{color:#fff;font-size:30px;}
+  .cta-banner p{color:#dbeafe;max-width:520px;margin:14px auto 0;}
+  .cta-actions{display:flex;justify-content:center;gap:14px;margin-top:26px;flex-wrap:wrap;}
+  .btn-light{background:#fff;color:var(--blue);}
+  .btn-ghost-light{background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.4);}
+
+  /* FOOTER */
+  footer{background:#0b1224;color:#94a3b8;padding:60px 0 26px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;}
+  .footer-logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;margin-bottom:14px;}
+  footer h5{color:#fff;font-size:14px;margin-bottom:16px;}
+  footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
+  footer a{font-size:13.5px;color:#94a3b8;transition:color .2s;}
+  footer a:hover{color:#fff;}
+  .footer-bottom{border-top:1px solid #1e293b;margin-top:44px;padding-top:22px;display:flex;justify-content:space-between;font-size:12.5px;flex-wrap:wrap;gap:10px;}
+
+  @media (max-width:960px){
+    nav, .nav-cta .btn-primary{display:none;}
+    .menu-toggle{display:flex;}
+    .portfolio-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    .portfolio-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .stat-strip{gap:24px;}
+    .footer-bottom{flex-direction:column;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">
+      <span class="logo-badge">HM</span>
+      Haseeb Malik
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li><a href="index.html#process">Process</a></li>
+        <li><a href="index.html#testimonials">Testimonials</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="consultation.html" class="btn btn-primary">Let's Build Your Website</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobileMenu" style="display:none;background:#fff;border-bottom:1px solid var(--line);">
+  <div class="container" style="padding:20px 24px;display:flex;flex-direction:column;gap:16px;">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="index.html#process">Process</a>
+    <a href="index.html#testimonials">Testimonials</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="consultation.html" class="btn btn-primary" style="width:fit-content;">Let's Build Your Website</a>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Selected Work</span>
+    <h1>Full Portfolio</h1>
+    <p>100 projects delivered across SaaS, eCommerce, agencies, healthcare, real estate, education, and local business — every one built in Elementor Pro with performance and conversions in mind.</p>
+    <div class="stat-strip">
+      <div><div class="n">100+</div><div class="l">Projects Delivered</div></div>
+      <div><div class="n">15+</div><div class="l">Industries</div></div>
+      <div><div class="n">10+</div><div class="l">Countries</div></div>
+      <div><div class="n">10</div><div class="l">Years Experience</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="filter-bar" id="filterBar"></div>
+
+<section class="section">
+  <div class="container">
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+    <p class="empty-state" id="emptyState">No projects match this filter yet.</p>
+    <p class="counter-text" id="counterText"></p>
+    <div class="load-more-wrap">
+      <button class="btn btn-outline" id="loadMoreBtn">Load More Projects</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-banner">
+      <span class="eyebrow">Start Your Project</span>
+      <h2>Like What You See?</h2>
+      <p>Let's build something just as polished for your business. Book a free consultation and let's talk about your project.</p>
+      <div class="cta-actions">
+        <a href="consultation.html" class="btn btn-light">Book Free Consultation</a>
+        <a href="index.html" class="btn btn-ghost-light">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-logo">
+        <span class="logo-badge">HM</span>
+        Haseeb Malik
+      </div>
+      <p style="max-width:280px;font-size:13.5px;">Senior WordPress &amp; Elementor Developer. Building fast, beautiful, conversion-focused websites since 2015.</p>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="consultation.html">Consultation</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Services</h5>
+      <ul>
+        <li><a href="index.html#services">Elementor Development</a></li>
+        <li><a href="index.html#services">Landing Pages</a></li>
+        <li><a href="index.html#services">WooCommerce Stores</a></li>
+        <li><a href="index.html#services">Website Redesign</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Haseeb Malik. All rights reserved.</span>
+    <span>Made with Elementor · Powered by WordPress</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => { mobileMenu.style.display = 'none'; });
+  });
+
+  // ---- Generate 100 dummy projects ----
+  const categories = [
+    "SaaS / Technology","Coaching / Education","eCommerce / Retail","Agency / Creative",
+    "Finance / SaaS","Local Business / Retail","Healthcare / Wellness","Real Estate",
+    "Nonprofit / NGO","Restaurant / Hospitality"
+  ];
+  const tagsByCategory = {
+    "SaaS / Technology":["Elementor Pro","Custom CSS","Speed Optimization"],
+    "Coaching / Education":["Landing Pages","LMS Integration","Responsive Design"],
+    "eCommerce / Retail":["WooCommerce","Elementor","Performance Build"],
+    "Agency / Creative":["Business Website","Portfolio","UI/UX Setup"],
+    "Finance / SaaS":["Web App UI","Elementor","Speed Optimization"],
+    "Local Business / Retail":["WooCommerce","SEO","Mobile Optimization"],
+    "Healthcare / Wellness":["Appointment Booking","Elementor","Accessibility"],
+    "Real Estate":["Property Listings","Custom Search","Elementor Pro"],
+    "Nonprofit / NGO":["Donation Forms","Elementor","Content Strategy"],
+    "Restaurant / Hospitality":["Online Ordering","Elementor","Local SEO"]
+  };
+  const gradients = [
+    "linear-gradient(140deg,#0f172a,#1e3a8a)",
+    "linear-gradient(140deg,#1e293b,#0369a1)",
+    "linear-gradient(140deg,#78350f,#b45309)",
+    "linear-gradient(140deg,#111827,#374151)",
+    "linear-gradient(140deg,#052e2b,#0d9488)",
+    "linear-gradient(140deg,#1c1917,#78350f)",
+    "linear-gradient(140deg,#312e81,#6d28d9)",
+    "linear-gradient(140deg,#0c4a6e,#0891b2)",
+    "linear-gradient(140deg,#1e1b4b,#4338ca)",
+    "linear-gradient(140deg,#3f0d12,#b91c1c)"
+  ];
+  const namePrefixes = ["Nova","Meridian","Luxa","Vantage","FinPulse","Bloom","Orbit","Crest","Summit","Harbor",
+    "Lumen","Cedar","Atlas","Pinnacle","Solace","Vertex","Willow","Anchor","Horizon","Ridge",
+    "Amber","Beacon","Cobalt","Delta","Echo","Flint","Grove","Haven","Ivory","Juno"];
+  const nameSuffixes = ["Tech","Studio","Hub","Group","Labs","Collective","Co.","Works","Partners","House",
+    "Digital","Store","Clinic","Realty","Kitchen","Foundation","Agency","Systems","Ventures","Market"];
+
+  function seededPick(arr, seed){ return arr[seed % arr.length]; }
+
+  const projects = [];
+  for(let i=0;i<100;i++){
+    const cat = categories[i % categories.length];
+    const prefix = seededPick(namePrefixes, i);
+    const suffix = seededPick(nameSuffixes, i + 7);
+    const name = `${prefix} ${suffix}`;
+    const gradient = seededPick(gradients, i + 3);
+    const tags = tagsByCategory[cat];
+    projects.push({
+      id:i+1,
+      name,
+      category:cat,
+      gradient,
+      tags: tags.join(" · ")
+    });
+  }
+
+  const grid = document.getElementById('portfolioGrid');
+  const filterBar = document.getElementById('filterBar');
+  const loadMoreBtn = document.getElementById('loadMoreBtn');
+  const counterText = document.getElementById('counterText');
+  const emptyState = document.getElementById('emptyState');
+
+  let activeCategory = "All";
+  let visibleCount = 12;
+  const PAGE_SIZE = 12;
+
+  // Build filter buttons
+  const allCats = ["All", ...categories];
+  allCats.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn' + (cat === "All" ? " active" : "");
+    btn.textContent = cat;
+    btn.addEventListener('click', () => {
+      activeCategory = cat;
+      visibleCount = PAGE_SIZE;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+    filterBar.appendChild(btn);
+  });
+
+  function render(){
+    const filtered = activeCategory === "All" ? projects : projects.filter(p => p.category === activeCategory);
+    grid.innerHTML = "";
+    const toShow = filtered.slice(0, visibleCount);
+
+    if(filtered.length === 0){
+      emptyState.style.display = "block";
+    } else {
+      emptyState.style.display = "none";
+    }
+
+    toShow.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'proj-card';
+      card.innerHTML = `
+        <div class="proj-thumb" style="background:${p.gradient};">
+          <span class="mono">${String(p.id).padStart(3,'0')}</span>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag">${p.category}</span>
+          <h4>${p.name}</h4>
+          <p>${p.tags}</p>
+          <a href="#" class="proj-link">View Case Study →</a>
+        </div>`;
+      grid.appendChild(card);
+    });
+
+    counterText.textContent = `Showing ${toShow.length} of ${filtered.length} projects`;
+    loadMoreBtn.style.display = visibleCount >= filtered.length ? "none" : "inline-flex";
+  }
+
+  loadMoreBtn.addEventListener('click', () => {
+    visibleCount += PAGE_SIZE;
+    render();
+  });
+
+  render();
+</script>
+
+</body>
+</html>

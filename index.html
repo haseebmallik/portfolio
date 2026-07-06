@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haseeb Malik — Web Developer, Digital Marketer & UGC Creator</title>
+<style>
+  :root{
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --ink:#0f172a;
+    --ink-soft:#475569;
+    --line:#e6e9f0;
+    --bg-soft:#f6f8fc;
+    --white:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px -12px rgba(15,23,42,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{
+    font-family:'Sora','Inter',sans-serif;
+    margin:0;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+  }
+  p{margin:0;color:var(--ink-soft);}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    display:inline-block;
+    font-size:13px;
+    font-weight:700;
+    color:var(--blue);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 26px;
+    border-radius:10px;
+    font-weight:600;
+    font-size:15px;
+    border:1px solid transparent;
+    transition:all .2s ease;
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px);}
+  .btn-outline{background:#fff;color:var(--ink);border-color:var(--line);}
+  .btn-outline:hover{border-color:var(--blue);color:var(--blue);}
+  .btn-light{background:#fff;color:var(--blue);}
+  .btn-light:hover{transform:translateY(-1px);}
+  .btn-ghost-light{background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.4);}
+  .btn-ghost-light:hover{background:rgba(255,255,255,0.2);}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+    max-width:1180px;margin:0 auto;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;}
+  .logo-badge{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--blue),#60a5fa);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:800;font-size:14px;
+  }
+  nav ul{list-style:none;display:flex;gap:30px;margin:0;padding:0;}
+  nav a{font-size:14.5px;font-weight:500;color:var(--ink-soft);transition:color .2s;}
+  nav a:hover{color:var(--blue);}
+  .nav-cta{display:flex;align-items:center;gap:16px;}
+  .menu-toggle{display:none;background:none;border:none;flex-direction:column;gap:5px;padding:6px;}
+  .menu-toggle span{width:22px;height:2px;background:var(--ink);border-radius:2px;}
+
+  /* HERO */
+  .hero{padding:70px 0 60px;background:var(--white);}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+  .badge-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#eef4ff;color:var(--blue);
+    font-size:13px;font-weight:600;
+    padding:7px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  .badge-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;}
+  .hero h1{font-size:46px;line-height:1.12;font-weight:700;}
+  .hero h1 .accent{color:var(--blue);}
+  .hero p.lead{margin-top:20px;font-size:16.5px;max-width:520px;}
+  .hero-actions{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;}
+  .hero-tags span{
+    font-size:12.5px;color:var(--ink-soft);
+    background:var(--bg-soft);border:1px solid var(--line);
+    padding:6px 12px;border-radius:8px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .hero-tags span::before{content:"✓";color:var(--blue);font-weight:700;}
+
+  .hero-visual{position:relative;}
+  .browser-frame{
+    background:#0f172a;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .browser-bar{
+    display:flex;align-items:center;gap:6px;padding:10px 14px;background:#111827;
+  }
+  .browser-bar span{width:9px;height:9px;border-radius:50%;background:#374151;}
+  .browser-bar .url{
+    margin-left:10px;background:#1f2937;color:#9ca3af;font-size:11px;
+    padding:4px 10px;border-radius:6px;
+  }
+  .desk-scene{
+    height:290px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(96,165,250,0.35), transparent 55%),
+      radial-gradient(circle at 75% 60%, rgba(37,99,235,0.4), transparent 60%),
+      linear-gradient(160deg,#1e293b,#0f172a 70%);
+    position:relative;
+  }
+  .desk-scene .monitor{
+    position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+    width:60%;height:120px;background:#1e293b;border-radius:6px;
+    border:2px solid #334155;
+    background-image:linear-gradient(120deg,#2563eb33 0%,#60a5fa33 50%,#a855f733 100%);
+  }
+  .float-card{
+    position:absolute;background:#fff;border-radius:12px;box-shadow:var(--shadow);
+    padding:12px 16px;display:flex;align-items:center;gap:10px;
+  }
+  .float-card.score{top:-18px;right:-14px;}
+  .float-card.traffic{bottom:-18px;left:-14px;}
+  .float-card .num{font-weight:800;font-size:17px;}
+  .float-card .label{font-size:11px;color:var(--ink-soft);}
+  .float-icon{
+    width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+  }
+  .float-icon.blue{background:#eef4ff;color:var(--blue);}
+  .float-icon.green{background:#ecfdf5;color:#16a34a;}
+
+  /* LOGO STRIP */
+  .logo-strip{background:var(--bg-soft);padding:44px 0;}
+  .logo-strip p{
+    text-align:center;font-size:12.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:#94a3b8;margin-bottom:26px;font-weight:600;
+  }
+  .logo-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  .logo-row span{font-weight:700;color:#cbd5e1;font-size:16px;}
+
+  /* SECTION generic */
+  .section{padding:100px 0;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 56px;}
+  .section-head h2{font-size:34px;font-weight:700;margin-top:10px;}
+  .section-head p{margin-top:14px;font-size:16px;}
+  .bg-soft{background:var(--bg-soft);}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:60px;align-items:center;}
+  .about-img{
+    position:relative;border-radius:var(--radius);overflow:hidden;height:420px;
+    background:linear-gradient(150deg,#1e293b,#334155 60%,#475569);
+  }
+  .about-img::after{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(100deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 40px);
+  }
+  .about-accent{
+    position:absolute;top:-16px;left:-16px;width:60px;height:60px;
+    background:#dbeafe;border-radius:14px;z-index:-1;
+  }
+  .about-content h3{font-size:30px;font-weight:700;line-height:1.25;}
+  .about-content p{margin-top:16px;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .pill-row span{
+    font-size:12.5px;font-weight:600;color:var(--blue);
+    background:#eef4ff;padding:7px 13px;border-radius:8px;
+  }
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;}
+  .stat-card{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:20px 14px;text-align:center;box-shadow:var(--shadow);
+  }
+  .stat-card .n{font-size:26px;font-weight:800;color:var(--blue);}
+  .stat-card .l{font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
+
+  /* SERVICES */
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .service-category{margin-bottom:44px;}
+  .service-category:last-child{margin-bottom:0;}
+  .cat-head{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+  .cat-head h3{font-size:19px;font-weight:700;}
+  .cat-head .cat-num{
+    width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;
+  }
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:26px 22px;transition:all .2s ease;
+  }
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:transparent;}
+  .icon-box{
+    width:42px;height:42px;border-radius:10px;background:#eef4ff;color:var(--blue);
+    display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:16px;
+  }
+  .card h4{font-size:16.5px;font-weight:700;margin-bottom:8px;}
+  .card p{font-size:14px;}
+
+  /* PORTFOLIO */
+  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .proj-card{
+    border-radius:14px;overflow:hidden;border:1px solid var(--line);
+    background:#fff;transition:all .2s;
+  }
+  .proj-card:hover{box-shadow:var(--shadow);transform:translateY(-4px);}
+  .proj-thumb{height:190px;position:relative;overflow:hidden;}
+  .proj-body{padding:20px;}
+  .proj-tag{font-size:11.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--blue);}
+  .proj-body h4{margin-top:8px;font-size:17px;font-weight:700;}
+  .proj-body p{margin-top:6px;font-size:13.5px;}
+  .proj-link{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--blue);}
+
+  /* WHY GRID */
+  .grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+  .why-card{text-align:left;}
+  .why-card .icon-box{background:#fff;border:1px solid var(--line);}
+
+  /* PROCESS */
+  .process-row{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;}
+  .process-step{text-align:center;position:relative;}
+  .process-num{
+    width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+    margin:0 auto 14px;
+  }
+  .process-step h4{font-size:14.5px;font-weight:700;}
+  .process-step p{font-size:12.5px;margin-top:4px;}
+
+  /* TESTIMONIALS */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .t-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;
+  }
+  .stars{color:#f59e0b;font-size:14px;letter-spacing:2px;margin-bottom:14px;}
+  .t-card p.quote{font-size:14.5px;color:var(--ink);}
+  .t-person{display:flex;align-items:center;gap:12px;margin-top:20px;}
+  .avatar{
+    width:38px;height:38px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .t-person .name{font-weight:700;font-size:14px;}
+  .t-person .role{font-size:12.5px;color:var(--ink-soft);}
+
+  /* FAQ */
+  .faq-list{max-width:760px;margin:0 auto;}
+  .faq-item{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;background:#fff;}
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 22px;cursor:pointer;font-weight:600;font-size:15px;
+  }
+  .faq-q .plus{font-size:20px;color:var(--blue);transition:transform .25s;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding:0 22px 20px;font-size:14.5px;}
+
+  /* CTA BANNER */
+  .cta-banner{
+    background:linear-gradient(135deg,#1d4ed8,#2563eb 55%,#3b82f6);
+    border-radius:24px;padding:70px 40px;text-align:center;color:#fff;
+    max-width:1180px;margin:0 auto;
+  }
+  .cta-banner .eyebrow{color:#bfdbfe;}
+  .cta-banner h2{color:#fff;font-size:32px;}
+  .cta-banner p{color:#dbeafe;max-width:540px;margin:16px auto 0;}
+  .cta-actions{display:flex;justify-content:center;gap:14px;margin-top:28px;flex-wrap:wrap;}
+
+  /* FOOTER */
+  footer{background:#0b1224;color:#94a3b8;padding:60px 0 26px;margin-top:0;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;}
+  .footer-logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;margin-bottom:14px;}
+  footer h5{color:#fff;font-size:14px;margin-bottom:16px;}
+  footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
+  footer a{font-size:13.5px;color:#94a3b8;transition:color .2s;}
+  footer a:hover{color:#fff;}
+  .footer-bottom{
+    border-top:1px solid #1e293b;margin-top:44px;padding-top:22px;
+    display:flex;justify-content:space-between;font-size:12.5px;flex-wrap:wrap;gap:10px;
+  }
+  .social-row{display:flex;gap:12px;margin-top:16px;}
+  .social-row a{
+    width:34px;height:34px;border-radius:8px;background:#1e293b;
+    display:flex;align-items:center;justify-content:center;font-size:13px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:960px){
+    nav, .nav-cta .btn-primary{display:none;}
+    .menu-toggle{display:flex;}
+    .hero-grid, .about-grid{grid-template-columns:1fr;}
+    .grid-4{grid-template-columns:repeat(2,1fr);}
+    .grid-5{grid-template-columns:repeat(2,1fr);}
+    .portfolio-grid, .grid-3{grid-template-columns:repeat(2,1fr);}
+    .process-row{grid-template-columns:repeat(4,1fr);row-gap:24px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .hero h1{font-size:36px;}
+  }
+  @media (max-width:640px){
+    .grid-4, .grid-5, .portfolio-grid, .grid-3{grid-template-columns:1fr;}
+    .process-row{grid-template-columns:repeat(2,1fr);}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr;}
+    .cta-banner{padding:50px 24px;}
+    .footer-bottom{flex-direction:column;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#home" class="logo">
+      <span class="logo-badge">HM</span>
+      Haseeb Malik
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="Consultation.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="consultation.html" class="btn btn-primary">Let's Build Your Website</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" style="display:none;background:#fff;border-bottom:1px solid var(--line);">
+  <div class="container" style="padding:20px 24px;display:flex;flex-direction:column;gap:16px;">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#process">Process</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="btn btn-primary" style="width:fit-content;">Let's Build Your Website</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge-pill">Available for New Projects</span>
+           <!-- <h1>Elementor Website Developer <span class="accent">with 10 Years</span> of International Experience</h1>  -->
+                <h1>Build, Market & Scale Your Brand <span class="accent"> Shopify, WordPress, UGC Video & Digital Marketing</span></h1> 
+      <p class="lead">I build fast, conversion-focused Shopify and WordPress sites, create UGC/CGI ad content, and run digital marketing campaigns that help businesses grow online.</p>
+      <div class="hero-actions">
+        <a href="consultation.html" class="btn btn-primary">Start Your Project →</a>
+        <a href="portfolio.html" class="btn btn-outline">View Portfolio</a>
+      </div>
+      <div class="hero-tags">
+        <span>10 Years Experience</span>
+        <span>100+ Projects</span>
+        <span>International Clients</span>
+        <span>Mobile Responsive</span>
+        <span>SEO Optimized</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span></span><span></span><span></span>
+          <span class="url">yourclientsite.com</span>
+        </div>
+        <div class="desk-scene">
+          <div class="monitor"></div>
+        </div>
+      </div>
+      <div class="float-card score">
+        <div class="float-icon blue">⚡</div>
+        <div>
+          <div class="num">98/100</div>
+          <div class="label">PageSpeed Score</div>
+        </div>
+      </div>
+      <div class="float-card traffic">
+        <div class="float-icon green">↗</div>
+        <div>
+          <div class="num">+340%</div>
+          <div class="label">Avg. Traffic Increase</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO STRIP -->
+<section class="logo-strip">
+  <div class="container">
+    <p>Trusted by Businesses Across the Globe</p>
+    <div class="logo-row">
+      <span>AgencyFlow</span>
+      <span>NovaTech</span>
+      <span>Meridian</span>
+      <span>Velvet</span>
+      <span>GrowthArb</span>
+      <span>FinPulse</span>
+      <span>Bloom Co.</span>
+      <span>Vantage</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-img" style="position:relative;">
+      <div class="about-accent"></div>
+    </div>
+    <div class="about-content">
+      <span class="eyebrow">About Me</span>
+      <h3>Web Developer & Digital Marketer. 10 Years. Global Clients.</h3>
+      <p>I'm a WordPress, Shopify, and Elementor specialist with over 10 years of hands-on experience delivering websites, marketing campaigns, and UGC/CGI ad content for agencies, startups, eCommerce brands, SaaS companies, coaches, and local businesses across 10+ countries.</p>
+      <p>My focus is always on performance, UX, and conversion — not just aesthetics. Beyond the build, I help brands market and grow with digital campaigns and UGC video content, so you get one partner across web, marketing, and content instead of juggling three freelancers.</p>
+      <div class="pill-row">
+        <span>Elementor Expert</span>
+        <span>WordPress Specialist</span>
+        <span>Shopify Developer</span>
+        <span>Digital Marketer</span>
+        <span>UGC & CGI Creator</span>
+        <span>Landing Page Pro</span>
+        <span>Performance Optimization</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="n">10</div><div class="l">Years Experience</div></div>
+        <div class="stat-card"><div class="n">100+</div><div class="l">Projects Delivered</div></div>
+        <div class="stat-card"><div class="n">15+</div><div class="l">Industries</div></div>
+        <div class="stat-card"><div class="n">10+</div><div class="l">Countries Served</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section bg-soft" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What I Do</span>
+      <h2>Services That Drive Results</h2>
+      <p>From a single landing page to a full growth engine — web development, marketing, and content, focused on performance and conversions.</p>
+    </div>
+
+    <div class="service-category">
+      <div class="cat-head"><span class="cat-num">01</span><h3>Web Development</h3></div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon-box">🛍️</div>
+          <h4>Shopify Store Development</h4>
+          <p>Custom Shopify stores built for fast checkout, clean UX, and higher conversion rates.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🌐</div>
+          <h4>WordPress & Elementor Development</h4>
+          <p>Custom WordPress/Elementor websites built from scratch — fast, functional, fully responsive.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">📄</div>
+          <h4>Landing Pages & Funnels</h4>
+          <p>High-converting landing pages designed to turn visitors into leads and customers.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">⚡</div>
+          <h4>Redesign & Speed Optimization</h4>
+          <p>Transform outdated sites into fast, modern, conversion-focused experiences.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-category">
+      <div class="cat-head"><span class="cat-num">02</span><h3>Digital Marketing</h3></div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon-box">📣</div>
+          <h4>Paid Social & Ad Campaigns</h4>
+          <p>Meta and TikTok ad campaigns planned and managed around real conversion goals.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🔍</div>
+          <h4>SEO & Conversion Optimization</h4>
+          <p>Technical SEO and conversion-rate optimization to turn traffic into customers.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">📱</div>
+          <h4>Social Media Marketing</h4>
+          <p>Content strategy and management that builds engagement and brand trust.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">📊</div>
+          <h4>Marketing & Performance Reporting</h4>
+          <p>Clear campaign reporting so you always know what's working and what's next.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-category">
+      <div class="cat-head"><span class="cat-num">03</span><h3>Content Creation</h3></div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon-box">🎥</div>
+          <h4>UGC Video Production</h4>
+          <p>Authentic, engaging UGC videos that build trust and drive conversions for e-commerce brands.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🎬</div>
+          <h4>CGI Ad Creatives</h4>
+          <p>CGI-based product ads for Meta and TikTok that stand out in crowded feeds.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🤖</div>
+          <h4>AI-Powered Content Workflows</h4>
+          <p>Generative AI tools used to speed up content production without losing quality.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🛡️</div>
+          <h4>Website & Store Maintenance</h4>
+          <p>Ongoing care plans — updates, backups, security monitoring, and support.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Selected Work</span>
+      <h2>Portfolio Showcase</h2>
+      <p>A curated selection of projects across industries — each built with Elementor Pro, performance-first.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(140deg,#0f172a,#1e3a8a);"></div>
+        <div class="proj-body">
+          <span class="proj-tag">SaaS / Technology</span>
+          <h4>NovaTech SaaS Platform</h4>
+          <p>Elementor Pro · Custom CSS · Speed Optimization</p>
+          <a href="#" class="proj-link">View Case Study →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(140deg,#1e293b,#0369a1);"></div>
+        <div class="proj-body">
+          <span class="proj-tag">Coaching / Education</span>
+          <h4>Meridian Coaching Hub</h4>
+          <p>Landing Pages · WooCommerce · Responsive Design</p>
+          <a href="#" class="proj-link">View Case Study →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(140deg,#78350f,#b45309);"></div>
+        <div class="proj-body">
+          <span class="proj-tag">eCommerce / Retail</span>
+          <h4>Luxa Commerce Store</h4>
+          <p>WooCommerce · Elementor · Performance Build</p>
+          <a href="#" class="proj-link">View Case Study →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(140deg,#111827,#374151);"></div>
+        <div class="proj-body">
+          <span class="proj-tag">Agency / Creative</span>
+          <h4>Vantage Creative Agency</h4>
+          <p>Business Website · Portfolio · UI/UX Setup</p>
+          <a href="#" class="proj-link">View Case Study →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(140deg,#052e2b,#0d9488);"></div>
+        <div class="proj-body">
+          <span class="proj-tag">Finance / SaaS</span>
+          <h4>FinPulse Analytics</h4>
+          <p>Web App UI · Elementor · Speed Optimization</p>
+          <a href="#" class="proj-link">View Case Study →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(140deg,#1c1917,#78350f);"></div>
+        <div class="proj-body">
+          <span class="proj-tag">Local Business / Retail</span>
+          <h4>Bloom Local Boutique</h4>
+          <p>WooCommerce · SEO · Mobile Optimization</p>
+          <a href="#" class="proj-link">View Case Study →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(140deg,#831843,#be185d);"></div>
+        <div class="proj-body">
+          <span class="proj-tag">Shopify / E-Commerce</span>
+          <h4>Beauty Brand — Shopify Store Build</h4>
+          <p>Shopify Plus · Conversion-Focused Design · Product Pages</p>
+          <a href="#" class="proj-link">View Case Study →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(140deg,#1e1b4b,#4338ca);"></div>
+        <div class="proj-body">
+          <span class="proj-tag">UGC / Digital Marketing</span>
+          <h4>UGC & CGI Ad Campaign — Skincare Brand</h4>
+          <p>UGC Video · CGI Ad Creative · Meta &amp; TikTok Campaign</p>
+          <a href="#" class="proj-link">View Case Study →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY WORK WITH ME -->
+<section class="section bg-soft">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The Difference</span>
+      <h2>Why Work With Me</h2>
+      <p>Beyond the code — the mindset, process, and standards that make every engagement exceptional.</p>
+    </div>
+    <div class="grid-5">
+      <div class="card why-card"><div class="icon-box">🏆</div><h4>10 Years Experience</h4><p>A decade of real-world client projects across industries and countries.</p></div>
+      <div class="card why-card"><div class="icon-box">🎯</div><h4>Pixel Perfect Design</h4><p>Every element aligned, every spacing intentional — no detail overlooked.</p></div>
+      <div class="card why-card"><div class="icon-box">🧱</div><h4>Clean Code Structure</h4><p>Well-organized, maintainable builds that future-proof your website.</p></div>
+      <div class="card why-card"><div class="icon-box">🔍</div><h4>SEO Friendly</h4><p>Built with technical SEO best practices baked in from day one.</p></div>
+      <div class="card why-card"><div class="icon-box">🚀</div><h4>Fast Loading</h4><p>Optimized assets and server-side tweaks for blazing-fast performance.</p></div>
+      <div class="card why-card"><div class="icon-box">📱</div><h4>Responsive Design</h4><p>Looks flawless on every device — phones, tablets, and desktops.</p></div>
+      <div class="card why-card"><div class="icon-box">📈</div><h4>Conversion Focused</h4><p>Layouts and CTAs engineered to drive leads and business growth.</p></div>
+      <div class="card why-card"><div class="icon-box">💬</div><h4>Reliable Communication</h4><p>Clear, prompt updates throughout every phase of the project.</p></div>
+      <div class="card why-card"><div class="icon-box">📅</div><h4>Deadline Commitment</h4><p>Realistic timelines, delivered on time — every single time.</p></div>
+      <div class="card why-card"><div class="icon-box">♾️</div><h4>Unlimited Revisions</h4><p>Iterate until it's exactly right — your satisfaction is the measure.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>Development Process</h2>
+      <p>A structured, transparent workflow — so you always know what stage we're at and what comes next.</p>
+    </div>
+    <div class="process-row">
+      <div class="process-step"><div class="process-num">01</div><h4>Discovery</h4><p>Goals, audience &amp; scope</p></div>
+      <div class="process-step"><div class="process-num">02</div><h4>Planning</h4><p>Sitemap &amp; wireframes</p></div>
+      <div class="process-step"><div class="process-num">03</div><h4>Design</h4><p>Visual direction &amp; layout</p></div>
+      <div class="process-step"><div class="process-num">04</div><h4>Development</h4><p>Elementor build &amp; content</p></div>
+      <div class="process-step"><div class="process-num">05</div><h4>Testing</h4><p>QA across devices &amp; browsers</p></div>
+      <div class="process-step"><div class="process-num">06</div><h4>Launch</h4><p>Go live &amp; SEO migration</p></div>
+      <div class="process-step"><div class="process-num">07</div><h4>Support</h4><p>Maintenance &amp; updates</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section bg-soft" id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Client Stories</span>
+      <h2>What Clients Say</h2>
+      <p>Real results, real relationships — from agencies in London to eCommerce brands in Dubai.</p>
+    </div>
+    <div class="grid-3">
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Working with this developer was an exceptional experience. The Elementor build was immaculate — pixel-perfect, fast, and delivered three days early. Our client was thrilled."</p>
+        <div class="t-person">
+          <div class="avatar" style="background:#2563eb;">SM</div>
+          <div><div class="name">Sarah Mitchell</div><div class="role">Brixio Digital Agency, UK</div></div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"My landing page conversion rate jumped from 2.1% to 6.8% after the redesign. The performance and UX-first conversion structure is genuinely top tier."</p>
+        <div class="t-person">
+          <div class="avatar" style="background:#16a34a;">AR</div>
+          <div><div class="name">Ahmed Al-Rashid</div><div class="role">GrowthPath Coaching, UAE</div></div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Our WooCommerce store is now 3x faster and the checkout flow redesign cut cart abandonment significantly. Brilliant work, highly recommend."</p>
+        <div class="t-person">
+          <div class="avatar" style="background:#9333ea;">PS</div>
+          <div><div class="name">Priya Sharma</div><div class="role">Velvet eCommerce, India</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common Questions</h2>
+      <p>Everything you need to know before we start working together.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">How long does a website take to build?
+          <span class="plus">+</span>
+        </div>
+        <div class="faq-a"><p>Most single-page or business websites take between 2–4 weeks from kickoff to launch, depending on scope, content readiness, and revision rounds. Larger WooCommerce or multi-page builds can take 4–8 weeks.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you only build WordPress sites, or Shopify too?
+          <span class="plus">+</span>
+        </div>
+        <div class="faq-a"><p>Both. I build and customize WordPress/Elementor sites and Shopify stores, and I also offer digital marketing and UGC/CGI ad content — so you can handle your site, campaigns, and creative with one person instead of three.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you use Elementor Pro?
+          <span class="plus">+</span>
+        </div>
+        <div class="faq-a"><p>Yes — every WordPress project is built using Elementor Pro, giving access to advanced widgets, dynamic content, theme builder features, and popup/form functionality that the free version doesn't support.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can you redesign my existing WordPress website?
+          <span class="plus">+</span>
+        </div>
+        <div class="faq-a"><p>Absolutely. I regularly take over outdated or underperforming sites, rebuild them in Elementor, and migrate your content, SEO rankings, and existing traffic without disruption.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you provide ongoing maintenance?
+          <span class="plus">+</span>
+        </div>
+        <div class="faq-a"><p>Yes, I offer monthly maintenance plans covering plugin/theme updates, backups, uptime monitoring, security scans, and small content edits — so your site stays fast and secure.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How much does a website cost?
+          <span class="plus">+</span>
+        </div>
+        <div class="faq-a"><p>Pricing depends on scope — a single landing page starts differently than a full WooCommerce store. Book a free consultation and I'll provide a clear, itemized quote with no hidden fees.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" id="contact" style="padding-top:0;padding-bottom:100px;">
+  <div class="container">
+    <div class="cta-banner">
+      <span class="eyebrow">Start Your Project</span>
+      <h2>Ready to Build Your Next Website?</h2>
+      <p>Let's create a modern, fast, conversion-ready website that grows your business. Book a free 30-minute consultation — no commitment required.</p>
+      <div class="cta-actions">
+        <a href="Consultation.html" class="btn btn-light">Book Free Consultation</a>
+        <a href="portfolio.html" class="btn btn-ghost-light">View Portfolio</a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-logo">
+        <span class="logo-badge">HM</span>
+        Haseeb Malik
+      </div>
+      <p style="max-width:280px;font-size:13.5px;">Web Developer & Digital Marketer. Building fast websites, running growth campaigns, and creating UGC content since 2015.</p>
+      <div class="social-row">
+        <a href="#">in</a>
+        <a href="#">𝕏</a>
+        <a href="#">ig</a>
+      </div>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Shopify Development</a></li>
+        <li><a href="#services">WordPress &amp; Elementor</a></li>
+        <li><a href="#services">Digital Marketing</a></li>
+        <li><a href="#services">UGC &amp; CGI Video</a></li>
+        <li><a href="#services">Landing Pages</a></li>
+        <li><a href="#services">Website Maintenance</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Haseeb Malik. All rights reserved.</span>
+    <span>Made with Elementor · Powered by WordPress</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => { mobileMenu.style.display = 'none'; });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
